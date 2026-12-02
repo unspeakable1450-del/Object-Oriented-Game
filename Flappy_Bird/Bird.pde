@@ -1,13 +1,20 @@
 class Bird {
   
-  PImage birdSprite;
+  PImage birdFrames[];
+  int birdFrame;
+  
   PVector position;
   PVector velocity;
   PVector acceleration;
-
-
+  
+  
   Bird(float x, float y){
-    birdSprite = loadImage("bird_flap_1.png");
+    birdFrames = new PImage[3];
+    
+    birdFrames[0] = loadImage("bird_flap_1.png");
+    birdFrames[1] = loadImage("bird_flap_2.png");
+    birdFrames[2] = loadImage("bird_flap_3.png");
+    
     position = new PVector(x, y);
     velocity = new PVector(0,0);
     acceleration = new PVector(0, 0.25);
@@ -20,8 +27,16 @@ class Bird {
   }
   
   void display(){
-    image(birdSprite, position.x, position.y, 51, 36);
-
+    
+    if (frameCount % 10 == 0) {
+    birdFrame = (birdFrame + 1) % birdFrames.length;
+    }
+    
+    pushMatrix();
+    translate(position.x, position.y);
+    rotate(map(velocity.y, 10, -10, 0.5, -0.5));
+    image(birdFrames[birdFrame], 0, 0, 51, 36);
+    popMatrix();
   }
   
   

@@ -15,7 +15,7 @@ void setup() {
   size(540, 960);
   imageMode(CENTER);
   
-  bird = new Bird(50, height/2);
+  bird = new Bird(width/5, height/2);
   backgroundDay = loadImage("background_day.png");
   backgroundNight = loadImage("background_night.png");
   
@@ -55,5 +55,4 @@ void displayBackground() {
 
 void mousePressed() {
   bird.clicked();
-  restart();
 }
