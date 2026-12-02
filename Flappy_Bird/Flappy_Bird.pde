@@ -6,9 +6,13 @@
 
 Bird bird;
 
+PImage ground;
+float groundPositionX;
+float groundPositionX2;
+float groundVelocityX;
+
 PImage backgroundDay;
 PImage backgroundNight;
-
 boolean day = true;
 
 void setup() {
@@ -16,8 +20,14 @@ void setup() {
   imageMode(CENTER);
   
   bird = new Bird(width/5, height/2);
+  
   backgroundDay = loadImage("background_day.png");
   backgroundNight = loadImage("background_night.png");
+  
+  ground = loadImage("ground.png");
+  groundVelocityX = 4;
+  groundPositionX = width/2;
+  groundPositionX2 = width*1.5;
   
   //We did not cover this function in class, but it makes the game look better. Comment out before grading if need be.
   //Source: https://processing.org/reference/noSmooth_.html
@@ -30,6 +40,7 @@ void draw() {
   
   bird.display();
   bird.move();
+  displayGround();
   
 }
 
@@ -37,21 +48,29 @@ void restart() {
   if (random(1,3) <= 1){
     day = false;
   } else day = true;
-  
-  
-  
-  
 }
 
 void displayBackground() {
-  
   if (day){
     image(backgroundDay, width/2, height/2, width, height);
   } else image(backgroundNight, width/2, height/2, width, height);
-  
-  
 }
 
+void displayGround() {
+  groundPositionX -= groundVelocityX;
+  groundPositionX2 -= groundVelocityX;
+  
+  image(ground, groundPositionX, height/1.1, width, 180);
+  image(ground, groundPositionX2, height/1.1, width, 180);
+  
+  if (groundPositionX <= -width/2) {
+  groundPositionX = groundPositionX2 + width;
+  }
+  
+  if (groundPositionX2 <= -width/2) {
+  groundPositionX2 = groundPositionX + width;
+  }
+}
 
 void mousePressed() {
   bird.clicked();
