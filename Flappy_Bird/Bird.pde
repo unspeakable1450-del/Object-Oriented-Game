@@ -10,7 +10,7 @@ class Bird {
     birdSprite = loadImage("bird_flap_1.png");
     position = new PVector(x, y);
     velocity = new PVector(0,0);
-    acceleration = new PVector(0, 0.2);
+    acceleration = new PVector(0, 0.25);
   }
   
   void move(){
@@ -26,6 +26,6 @@ class Bird {
   
   
   void clicked(){
-    velocity.y = -5;
+    velocity.y = -5.5;
   }
 }
