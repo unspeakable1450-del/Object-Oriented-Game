@@ -29,7 +29,7 @@ class Bird {
   void display(){
     
     if (frameCount % 10 == 0) {
-    birdFrame = (birdFrame + 1) % birdFrames.length;
+      birdFrame = (birdFrame + 1) % birdFrames.length;
     }
     
     pushMatrix();

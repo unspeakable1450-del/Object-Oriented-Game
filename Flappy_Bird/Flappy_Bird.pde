@@ -1,10 +1,10 @@
-
 //Object Oriented Game: Flappy Bird
 //By: Christian Vranic
 //Date: 26/12/06
 //Art assets from Superjustinbros at "https://www.spriters-resource.com"
 
 Bird bird;
+Pipes pipes;
 
 PImage ground;
 float groundPositionX;
@@ -19,6 +19,7 @@ void setup() {
   size(540, 960);
   imageMode(CENTER);
   
+  pipes = new Pipes(width * 1.5, random(height/8, height/1.5));
   bird = new Bird(width/5, height/2);
   
   backgroundDay = loadImage("background_day.png");
@@ -40,6 +41,10 @@ void draw() {
   
   bird.display();
   bird.move();
+  
+  pipes.display();
+  pipes.move();
+  
   displayGround();
   
 }
