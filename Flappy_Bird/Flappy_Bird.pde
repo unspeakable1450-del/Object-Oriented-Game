@@ -40,6 +40,8 @@ void setup() {
 void draw() {
   displayBackground();
   
+  spawn_pipes();
+  
   bird.display();
   bird.move();
   
@@ -81,8 +83,13 @@ void displayGround() {
   }
 }
 
+void spawn_pipes(){
+  if (frameCount % 70 == 0) {
+    pipes.add(new Pipes(width * 1.5, random(height/5, height/1.7)));
+  }
+}
+
 void mousePressed() {
   bird.clicked();
-  pipes.add(new Pipes(width * 1.5, random(height/5, height/1.7)));
   
 }
