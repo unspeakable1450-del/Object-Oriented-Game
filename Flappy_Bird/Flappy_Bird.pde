@@ -4,7 +4,7 @@
 //Art assets from Superjustinbros at "https://www.spriters-resource.com"
 
 Bird bird;
-Pipes pipes;
+ArrayList <Pipes> pipes;
 
 PImage ground;
 float groundPositionX;
@@ -19,7 +19,7 @@ void setup() {
   size(540, 960);
   imageMode(CENTER);
   
-  pipes = new Pipes(width * 1.5, random(height/8, height/1.5));
+  pipes = new ArrayList <Pipes>();
   bird = new Bird(width/5, height/2);
   
   backgroundDay = loadImage("background_day.png");
@@ -33,6 +33,7 @@ void setup() {
   //We did not cover this function in class, but it makes the game look better. Comment out before grading if need be.
   //Source: https://processing.org/reference/noSmooth_.html
   noSmooth();
+  
   restart();
 }
 
@@ -42,8 +43,11 @@ void draw() {
   bird.display();
   bird.move();
   
-  pipes.display();
-  pipes.move();
+  for(int i = 0; i < pipes.size(); i++){
+    pipes.get(i).display();
+    pipes.get(i).move();
+  }
+
   
   displayGround();
   
@@ -79,4 +83,6 @@ void displayGround() {
 
 void mousePressed() {
   bird.clicked();
+  pipes.add(new Pipes(width * 1.5, random(height/5, height/1.7)));
+  
 }
