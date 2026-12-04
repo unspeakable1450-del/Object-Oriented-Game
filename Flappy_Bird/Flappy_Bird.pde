@@ -11,6 +11,13 @@ float groundPositionX;
 float groundPositionX2;
 float groundVelocityX;
 
+PImage gameOver;
+PImage logo;
+PImage getReady;
+PImage tutorial;
+
+boolean gameStart;
+
 PImage backgroundDay;
 PImage backgroundNight;
 boolean day = true;
@@ -29,6 +36,13 @@ void setup() {
   groundVelocityX = 4;
   groundPositionX = width/2;
   groundPositionX2 = width*1.5;
+  
+  gameOver = loadImage("game_over.png");
+  logo = loadImage("flappy_bird_logo.png");
+  getReady = loadImage("get_ready.png");
+  tutorial = loadImage("tutorial.png");
+  
+  
   
   //We did not cover this function in class, but it makes the game look better. Comment out before grading if need be.
   //Source: https://processing.org/reference/noSmooth_.html
@@ -52,19 +66,38 @@ void draw() {
 
   
   displayGround();
+  mainUi();
+  gameOver();
   
 }
 
 void restart() {
-  if (random(1,3) <= 1){
+  bird.dead = false;
+  gameStart = false;
+  
+  day = true;
+  if (random(0,3) <= 1){
     day = false;
-  } else day = true;
+  }
+} 
+
+void mainUi() {
+  if (!gameStart) {
+    bird.position.set(width/5, height/2);
+    bird.velocity.set(0, sin(frameCount/10.0)*4);
+    image(logo, width/2, height/5, 267, 72);
+    image(getReady, width/2, height/3, 276, 75);
+    image(tutorial, width/2, height/1.4, 171, 150);
+    
+    
+  }  
 }
 
 void displayBackground() {
+  image(backgroundNight, width/2, height/2, width, height);
   if (day){
     image(backgroundDay, width/2, height/2, width, height);
-  } else image(backgroundNight, width/2, height/2, width, height);
+  } 
 }
 
 void displayGround() {
@@ -83,8 +116,14 @@ void displayGround() {
   }
 }
 
+void gameOver(){
+  if (bird.dead){
+    image(gameOver, width/2, height/3, 288, 63);
+  }
+}
+
 void spawn_pipes(){
-  if (frameCount % 70 == 0) {
+  if (frameCount % 70 == 0 && gameStart) {
     pipes.add(new Pipes(width * 1.5, random(height/5, height/1.7)));
   }
 }
@@ -92,4 +131,9 @@ void spawn_pipes(){
 void mousePressed() {
   bird.clicked();
   
+  gameStart = true;
+  
+  if (bird.dead){
+    restart();
+  }
 }

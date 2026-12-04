@@ -7,6 +7,7 @@ class Bird {
   PVector velocity;
   PVector acceleration;
   
+  boolean dead;
   
   Bird(float x, float y){
     birdFrames = new PImage[3];
@@ -18,6 +19,8 @@ class Bird {
     position = new PVector(x, y);
     velocity = new PVector(0,0);
     acceleration = new PVector(0, 0.25);
+    
+    dead = false;
   }
   
   void move(){
@@ -34,13 +37,19 @@ class Bird {
     
     pushMatrix();
     translate(position.x, position.y);
-    rotate(map(velocity.y, 10, -10, 0.5, -0.5));
-    image(birdFrames[birdFrame], 0, 0, 51, 36);
+    if (!dead) {
+      rotate(map(velocity.y, 10, -10, 0.5, -0.5));
+      image(birdFrames[birdFrame], 0, 0, 51, 36);
+    } else
+      rotate(frameCount/5.0);
+      image(birdFrames[birdFrame], 0, 0, 51, 36);
     popMatrix();
   }
   
   
   void clicked(){
-    velocity.y = -5.5;
+    if (!dead){
+      velocity.y = -5.5;
+    }
   }
 }
