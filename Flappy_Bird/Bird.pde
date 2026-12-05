@@ -49,6 +49,7 @@ class Bird {
   void clicked() {
     if (!dead) {
       velocity.y = -7;
+      sfx_fly.play();
     }
   }
 }

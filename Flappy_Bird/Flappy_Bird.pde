@@ -8,6 +8,7 @@
 //Sound assets from SuperTVGRFan18496 at "https://www.spriters-resource.com"
 //Text functions were researched from "https://processing.org/reference/text_.html"
 
+//REQUIRES PROCESSING SOUND LIBRARY
 import processing.sound.*;
 
 Bird bird;
@@ -37,7 +38,11 @@ boolean gameOverTimerStarted = false;
 int score;
 int highScore;
 
-//SoundFile sfx_die;
+SoundFile sfx_die;
+SoundFile sfx_hit;
+SoundFile sfx_point;
+SoundFile sfx_menu;
+SoundFile sfx_fly;
 
 
 void setup() {
@@ -68,16 +73,19 @@ void setup() {
   score = 0;
   highScore = 0;
 
-  //sfx_die = new SoundFile(this, "sfx_die.wav");
-
-
+  sfx_die = new SoundFile(this, "sfx_die.wav");
+  sfx_hit = new SoundFile(this, "sfx_hit.wav");
+  sfx_point = new SoundFile(this, "sfx_point.wav");
+  sfx_menu = new SoundFile(this, "sfx_swooshing.wav");
+  sfx_fly = new SoundFile(this, "sfx_wing.wav");
 
   restart();
 }
 
 void draw() {
   displayBackground();
-  
+
+
 
   for (int i = 0; i < pipes.size(); i++) {
     pipes.get(i).display();
@@ -123,6 +131,8 @@ void restart() {
   if (random(0, 3) <= 1) {
     day = false;
   }
+
+  sfx_menu.play();
 }
 
 void checkHit() {
@@ -141,21 +151,25 @@ void checkHit() {
     if (bird.position.x + 5 > pipeLeftSide && bird.position.x -5 < pipeRightSide) {
       if (bird.position.y - 5 < topPipeBottom || bird.position.y + 5 > bottomPipeTop) {
         killBird();
+        sfx_hit.play();
       }
     }
   }
   if (bird.position.y + 4 > 783) {
     killBird();
+    sfx_hit.play();
   }
 }
 
 void killBird() {
   bird.dead = true;
   bird.velocity.add(4, -7);
+  sfx_die.play();
 }
 
 void addScore() {
   score++;
+  sfx_point.play();
   if (score > highScore) {
     highScore = score;
   }
