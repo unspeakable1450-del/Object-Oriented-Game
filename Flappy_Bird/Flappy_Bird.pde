@@ -1,7 +1,14 @@
 //Object Oriented Game: Flappy Bird
 //By: Christian Vranic
 //Date: 26/12/06
+
+//Credits:
 //Art assets from Superjustinbros at "https://www.spriters-resource.com"
+//Font asset from paulkr at "https://github.com/paulkr"
+//Sound assets from SuperTVGRFan18496 at "https://www.spriters-resource.com"
+//Text functions were researched from "https://processing.org/reference/text_.html"
+
+import processing.sound.*;
 
 Bird bird;
 ArrayList <Pipes> pipes;
@@ -10,6 +17,8 @@ PImage ground;
 float groundPositionX;
 float groundPositionX2;
 float groundVelocityX;
+
+PFont font;
 
 PImage gameOver;
 PImage logo;
@@ -25,9 +34,20 @@ boolean day = true;
 int gameOverTimer;
 boolean gameOverTimerStarted = false;
 
+int score;
+int highScore;
+
+//SoundFile sfx_die;
+
+
 void setup() {
   size(540, 960);
   imageMode(CENTER);
+  textMode(CENTER);
+
+  font = createFont("flappy-font.ttf", 64);
+  textFont(font);
+  textAlign(CENTER);
 
   pipes = new ArrayList <Pipes>();
   bird = new Bird(width/5, height/2);
@@ -45,46 +65,60 @@ void setup() {
   getReady = loadImage("get_ready.png");
   tutorial = loadImage("tutorial.png");
 
+  score = 0;
+  highScore = 0;
+
+  //sfx_die = new SoundFile(this, "sfx_die.wav");
+
+
+
   restart();
 }
 
 void draw() {
   displayBackground();
   
-  if (gameStart && !bird.dead) {
-    spawn_pipes();
-    checkHit();
-    moveGround();
-  }
 
   for (int i = 0; i < pipes.size(); i++) {
     pipes.get(i).display();
     if (gameStart && !bird.dead) {
       pipes.get(i).move();
+      pipes.get(i).checkPosition();
     }
   }
-  
+
   bird.move();
   displayGround();
   bird.display();
-  
+
+  if (gameStart && !bird.dead) {
+    spawn_pipes();
+    checkHit();
+    moveGround();
+    text(score, width/2, height/10);
+  }
+
   if (!gameStart && !bird.dead) {
     mainUi();
+    text("High Score: " + highScore, width/2, height/10);
   }
-  
+
+
   gameOver();
 }
 
 void restart() {
   gameStart = false;
   pipes.clear();
-  
+
+  score = 0;
+
   bird.position.set(width/5, height/2);
   bird.velocity.set(0, 0);
   bird.dead = false;
-  
+
   gameOverTimerStarted = false;
-  
+
   day = true;
   if (random(0, 3) <= 1) {
     day = false;
@@ -96,28 +130,35 @@ void checkHit() {
   float pipeRightSide;
   float topPipeBottom;
   float bottomPipeTop;
-  
+
   for (int i = 0; i < pipes.size(); i++) {
     pipeLeftSide = pipes.get(i).position.x - 39;
     pipeRightSide = pipes.get(i).position.x + 39;
     topPipeBottom = pipes.get(i).position.y - 110;
     bottomPipeTop = pipes.get(i).position.y + 110;
-    
-    
-    if(bird.position.x + 4 > pipeLeftSide && bird.position.x -4 < pipeRightSide){
-      if(bird.position.y - 4 < topPipeBottom || bird.position.y + 4 > bottomPipeTop){
+
+
+    if (bird.position.x + 5 > pipeLeftSide && bird.position.x -5 < pipeRightSide) {
+      if (bird.position.y - 5 < topPipeBottom || bird.position.y + 5 > bottomPipeTop) {
         killBird();
       }
     }
   }
-  if(bird.position.y + 4 > 783){
+  if (bird.position.y + 4 > 783) {
     killBird();
   }
 }
 
-void killBird(){
+void killBird() {
   bird.dead = true;
   bird.velocity.add(4, -7);
+}
+
+void addScore() {
+  score++;
+  if (score > highScore) {
+    highScore = score;
+  }
 }
 
 void mainUi() {
@@ -133,8 +174,9 @@ void mainUi() {
 void displayBackground() {
   if (day) {
     image(backgroundDay, width/2, height/2, width, height);
-  } else{
-    image(backgroundNight, width/2, height/2, width, height); }
+  } else {
+    image(backgroundNight, width/2, height/2, width, height);
+  }
 }
 
 void displayGround() {
@@ -158,12 +200,12 @@ void moveGround() {
 void gameOver() {
   if (bird.dead) {
     image(gameOver, width/2, height/3, 288, 63);
-    
+
     if (!gameOverTimerStarted) {
       gameOverTimer = millis();
       gameOverTimerStarted = true;
     }
-    
+
     if (millis() - gameOverTimer >= 1000) {
       restart();
       gameOverTimerStarted = false;
@@ -179,10 +221,16 @@ void spawn_pipes() {
 
 void mousePressed() {
   bird.clicked();
-  
+
   if (!gameOverTimerStarted) {
     gameStart = true;
   }
-  
+}
 
+void keyPressed() {
+  bird.clicked();
+
+  if (!gameOverTimerStarted) {
+    gameStart = true;
+  }
 }

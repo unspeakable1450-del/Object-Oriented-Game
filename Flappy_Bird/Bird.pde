@@ -18,7 +18,7 @@ class Bird {
 
     position = new PVector(x, y);
     velocity = new PVector(0, 0);
-    acceleration = new PVector(0, 0.25);
+    acceleration = new PVector(0, 0.3);
 
     dead = false;
   }
@@ -48,7 +48,7 @@ class Bird {
 
   void clicked() {
     if (!dead) {
-      velocity.y = -5.5;
+      velocity.y = -7;
     }
   }
 }
