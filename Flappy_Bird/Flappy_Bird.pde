@@ -45,12 +45,6 @@ void setup() {
   getReady = loadImage("get_ready.png");
   tutorial = loadImage("tutorial.png");
 
-
-
-  //We did not cover this function in class, but it makes the game look better. Comment out before grading if need be.
-  //Source: https://processing.org/reference/noSmooth_.html
-  noSmooth();
-
   restart();
 }
 
@@ -137,10 +131,10 @@ void mainUi() {
 }
 
 void displayBackground() {
-  image(backgroundNight, width/2, height/2, width, height);
   if (day) {
     image(backgroundDay, width/2, height/2, width, height);
-  }
+  } else{
+    image(backgroundNight, width/2, height/2, width, height); }
 }
 
 void displayGround() {
