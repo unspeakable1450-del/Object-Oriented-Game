@@ -7,7 +7,7 @@
 //Art assets from Superjustinbros at "https://www.spriters-resource.com"
 //Font asset from paulkr at "https://github.com/paulkr"
 //Sound assets from SuperTVGRFan18496 at "https://www.spriters-resource.com"
-//Text functions were researched from "https://processing.org/reference/text_.html"
+//Text functions and fonts were researched from "https://processing.org/reference/text_.html"
 
 //REQUIRES PROCESSING SOUND LIBRARY
 import processing.sound.*;
